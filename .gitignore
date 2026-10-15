@@ -2,4 +2,10 @@ build/
 compile_commands.json
 .cache/
 output.txt
-text.txt
+text.txtbuild*/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/*.o
+**/*.a
+**/*.so
+**/*.so.*
