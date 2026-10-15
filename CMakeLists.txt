@@ -2,9 +2,10 @@ cmake_minimum_required(VERSION 3.10)
 include(CheckIPOSupported)
 
 # Shared CXLKV build options: cache entries for CXLKV_ENABLE_ASAN,
-# CXLKV_ENABLE_FRAME_POINTERS and CXLKV_MALLOC that the variant-isolated
-# consumers verify against this dependency's CMakeCache.txt.
+# CXLKV_ENABLE_FRAME_POINTERS, CXLKV_MALLOC and CXLKV_CACHE_FLUSH_MODE that the
+# variant-isolated consumers verify against this dependency's CMakeCache.txt.
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/CxlkvBuildOptions.cmake)
+cxlkv_load_cache_flush_mode()
 
 if(DEFINED CXLKV_ENABLE_ASAN AND NOT DEFINED CTSP_ENABLE_ASAN)
     set(CTSP_ENABLE_ASAN "${CXLKV_ENABLE_ASAN}" CACHE BOOL
