@@ -20,8 +20,12 @@ endif()
 set(LATENCY_SIM_COMPILE_OFF "${LATENCY_SIM_COMPILE_OFF}" CACHE BOOL
     "Keep the colorful_thread_safe_print dependency variant aligned with latency_sim consumers" FORCE)
 
-set(CMAKE_C_COMPILER clang-18)
-set(CMAKE_CXX_COMPILER clang++-18)
+if(NOT DEFINED CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER clang)
+endif()
+if(NOT DEFINED CMAKE_CXX_COMPILER)
+    set(CMAKE_CXX_COMPILER clang++)
+endif()
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_GENERATOR "Ninja")
 
